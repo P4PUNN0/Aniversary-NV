@@ -2,6 +2,12 @@
 
 Experiencia web romántica e interactiva hecha con **HTML5, CSS3 y JavaScript ES6 puro** (sin frameworks ni dependencias externas). Todas las ilustraciones (medidor, cajas de regalo, ramo de flores, Polaroid por defecto y sello de lacre) son **SVG integrados**.
 
+## Vista previa
+
+| Medidor de Amor (`0% → 1000%`) | Hub de Sorpresas y Personalizar Colores |
+| :---: | :---: |
+| ![Medidor de Amor](./IMAGES/image.png) | ![Hub de Regalos y Personalizar Colores](./IMAGES/image%20copy.png) |
+
 ## Qué incluye
 - **Barra superior "Personalizar Colores"** en tiempo real (guardada en `localStorage`):
   - **Rosa Clásica** (por defecto)
