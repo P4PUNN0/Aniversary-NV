@@ -1,0 +1,16 @@
+# Dependencias y builds
+node_modules/
+.cloudflare/
+.wrangler/
+dist/
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Variables de entorno y logs
+.env
+.env.*
+*.log
