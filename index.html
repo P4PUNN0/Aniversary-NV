@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nuestro Aniversario — Un Detalle Para Ti</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <!-- Fondo sutil de corazones flotantes -->
+        <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+
+        <!-- Capa de celebración al llegar a 1000% o canjear vales -->
+        <div class="celebration-layer" id="celebration-layer" aria-hidden="true"></div>
+
+        <!-- Notificación toast sutil -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <!-- =========================================================
+             BARRA SUPERIOR: PERSONALIZAR COLORES
+             ========================================================= -->
+        <header class="theme-bar" id="theme-bar">
+            <div class="theme-bar__inner">
+                <div class="theme-bar__brand">
+                    <span class="theme-bar__dot" aria-hidden="true">♥</span>
+                    <span class="theme-bar__title">Personalizar Colores</span>
+                </div>
+
+                <div class="theme-presets" role="group" aria-label="Paletas de colores">
+                    <button type="button" class="preset-btn is-active" data-preset="rosa">
+                        <span class="preset-swatches" aria-hidden="true">
+                            <i style="background: #fce4ee"></i>
+                            <i style="background: #ec4882"></i>
+                            <i style="background: #9e1946"></i>
+                        </span>
+                        <span>Rosa Clásica</span>
+                    </button>
+
+                    <button type="button" class="preset-btn" data-preset="coral">
+                        <span class="preset-swatches" aria-hidden="true">
+                            <i style="background: #99b898"></i>
+                            <i style="background: #feceab"></i>
+                            <i style="background: #e84a5f"></i>
+                        </span>
+                        <span>Coral &amp; Salvia</span>
+                    </button>
+
+                    <button type="button" class="preset-btn" data-preset="bosque">
+                        <span class="preset-swatches" aria-hidden="true">
+                            <i style="background: #0b3a2b"></i>
+                            <i style="background: #c2a55f"></i>
+                            <i style="background: #f7f1e1"></i>
+                        </span>
+                        <span>Bosque &amp; Dorado</span>
+                    </button>
+                </div>
+
+                <div class="theme-bar__actions">
+                    <button
+                        type="button"
+                        class="theme-toggle-btn"
+                        id="btn-toggle-pickers"
+                        aria-expanded="false"
+                        aria-controls="theme-pickers-drawer"
+                    >
+                        <span>Ajuste manual</span>
+                        <span class="theme-toggle-chevron" aria-hidden="true">▾</span>
+                    </button>
+                    <button type="button" class="theme-reset-btn" id="btn-reset-theme">Restablecer</button>
+                </div>
+            </div>
+
+            <!-- Selectores manuales desplegables -->
+            <div class="theme-pickers-drawer" id="theme-pickers-drawer" hidden>
+                <div class="theme-pickers-grid">
+                    <label class="color-field">
+                        <span>Fondo principal</span>
+                        <input type="color" id="picker-bg" data-color-key="bg" value="#fdf2f6" />
+                    </label>
+                    <label class="color-field">
+                        <span>Fondo suave</span>
+                        <input type="color" id="picker-bg-alt" data-color-key="bgAlt" value="#fce4ee" />
+                    </label>
+                    <label class="color-field">
+                        <span>Tarjetas</span>
+                        <input type="color" id="picker-surface" data-color-key="surface" value="#ffffff" />
+                    </label>
+                    <label class="color-field">
+                        <span>Acento suave</span>
+                        <input type="color" id="picker-accent" data-color-key="accent" value="#ec4882" />
+                    </label>
+                    <label class="color-field">
+                        <span>Acento fuerte</span>
+                        <input type="color" id="picker-accent-strong" data-color-key="accentStrong" value="#9e1946" />
+                    </label>
+                    <label class="color-field">
+                        <span>Texto</span>
+                        <input type="color" id="picker-ink" data-color-key="ink" value="#4c2334" />
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-shell">
+            <!-- =========================================================
+                 VISTA 1: MEDIDOR DE AMOR ("SOBRECARGA DE AMOR")
+                 ========================================================= -->
+            <section class="view view--active" id="view-meter" data-view="meter" aria-labelledby="meter-title">
+                <div class="window-card window-card--meter">
+                    <div class="window-chrome" aria-hidden="true">
+                        <div class="window-dots"><span></span><span></span><span></span></div>
+                        <span class="window-filename">medidor-de-amor.app</span>
+                        <span class="window-tag">Aniversario ♥</span>
+                    </div>
+
+                    <div class="window-content window-content--center">
+                        <div class="pill-badge">
+                            <span class="pill-badge__heart" aria-hidden="true">♥</span>
+                            <span id="meter-kicker">Edición Especial de Aniversario</span>
+                        </div>
+
+                        <header class="view-header">
+                            <h1 class="display-title" id="meter-title">¡Nuestro amor sigue subiendo...!</h1>
+                            <p class="subtitle" id="meter-subtitle">
+                                Arrastra el punto con el cursor hacia la derecha hasta el 1000%
+                            </p>
+                        </header>
+
+                        <div class="gauge-wrapper" id="gauge-wrapper">
+                            <svg
+                                class="gauge-svg"
+                                viewBox="0 0 360 220"
+                                role="img"
+                                aria-label="Medidor de amor semicircular"
+                            >
+                                <defs>
+                                    <linearGradient id="gaugeFillGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="var(--theme-accent-soft)" />
+                                        <stop offset="52%" stop-color="var(--theme-accent)" />
+                                        <stop offset="100%" stop-color="var(--theme-accent-strong)" />
+                                    </linearGradient>
+                                    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="3.2" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                </defs>
+
+                                <path
+                                    d="M 38 184 A 142 142 0 0 1 322 184"
+                                    fill="none"
+                                    stroke="var(--theme-border-strong)"
+                                    stroke-width="2"
+                                    stroke-dasharray="3 8"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    d="M 56 184 A 124 124 0 0 1 304 184"
+                                    fill="none"
+                                    stroke="var(--theme-track)"
+                                    stroke-width="22"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    id="gauge-arc"
+                                    d="M 56 184 A 124 124 0 0 1 304 184"
+                                    fill="none"
+                                    stroke="url(#gaugeFillGrad)"
+                                    stroke-width="22"
+                                    stroke-linecap="round"
+                                    filter="url(#softGlow)"
+                                />
+
+                                <g
+                                    stroke="var(--theme-ink-muted)"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    opacity="0.65"
+                                >
+                                    <line x1="56" y1="184" x2="66" y2="184" />
+                                    <line x1="92" y1="96" x2="99" y2="103" />
+                                    <line x1="180" y1="60" x2="180" y2="70" />
+                                    <line x1="268" y1="96" x2="261" y2="103" />
+                                    <line x1="304" y1="184" x2="294" y2="184" />
+                                </g>
+
+                                <text x="52" y="208" text-anchor="middle" class="gauge-scale-label">0%</text>
+                                <text
+                                    x="180"
+                                    y="34"
+                                    text-anchor="middle"
+                                    class="gauge-eternity-label"
+                                    id="gauge-eternity-label"
+                                >
+                                    eternidad
+                                </text>
+                                <text x="306" y="208" text-anchor="middle" class="gauge-scale-label">1000%</text>
+
+                                <g id="gauge-needle" transform="rotate(-90 180 184)">
+                                    <path
+                                        d="M 176 184 L 180 76 L 184 184 Z"
+                                        fill="var(--theme-accent-strong)"
+                                        opacity="0.92"
+                                    />
+                                    <path
+                                        d="M 180 71 C 180 68, 175 66, 173 69 C 171 72, 175 76, 180 80 C 185 76, 189 72, 187 69 C 185 66, 180 68, 180 71 Z"
+                                        fill="var(--theme-accent)"
+                                    />
+                                </g>
+
+                                <circle
+                                    cx="180"
+                                    cy="184"
+                                    r="13"
+                                    fill="var(--theme-surface)"
+                                    stroke="var(--theme-accent)"
+                                    stroke-width="3.5"
+                                />
+                                <circle cx="180" cy="184" r="5" fill="var(--theme-accent-strong)" />
+                            </svg>
+
+                            <div class="gauge-readout">
+                                <span class="gauge-percent" id="meter-percent">0%</span>
+                                <span class="gauge-status-chip" id="meter-chip">Subiendo latidos</span>
+                            </div>
+                        </div>
+
+                        <div class="slider-block">
+                            <label class="sr-only" for="love-slider">Nivel de amor de 0 a 1000 por ciento</label>
+                            <input
+                                type="range"
+                                id="love-slider"
+                                class="love-slider"
+                                min="0"
+                                max="1000"
+                                step="1"
+                                value="120"
+                                aria-valuemin="0"
+                                aria-valuemax="1000"
+                                aria-valuenow="120"
+                            />
+                            <div class="slider-hints" aria-hidden="true">
+                                <span>Inicio ♥</span>
+                                <span>Sobrecarga ♥♥</span>
+                                <span>Eternidad ∞</span>
+                            </div>
+                        </div>
+
+                        <div class="meter-cta-wrap">
+                            <button type="button" class="btn btn--primary btn--cta" id="btn-go-gifts" disabled>
+                                <span id="btn-go-gifts-text">Ir a Regalos de Aniversario</span>
+                                <span class="btn__icon" aria-hidden="true">→</span>
+                            </button>
+                            <p class="unlock-hint" id="unlock-hint">Llega al 1000% para abrir tus sorpresas</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 2: HUB DE REGALOS
+                 ========================================================= -->
+            <section class="view" id="view-hub" data-view="hub" aria-labelledby="hub-title" hidden>
+                <div class="window-card window-card--hub">
+                    <div class="window-chrome" aria-hidden="true">
+                        <div class="window-dots"><span></span><span></span><span></span></div>
+                        <span class="window-filename">regalos-de-aniversario.app</span>
+                        <span class="window-tag">4 sorpresas</span>
+                    </div>
+
+                    <div class="window-content window-content--center">
+                        <div class="pill-badge">
+                            <span class="pill-badge__heart" aria-hidden="true">♥</span>
+                            <span id="hub-progress">0 de 4 regalos descubiertos</span>
+                        </div>
+
+                        <header class="view-header">
+                            <h1 class="display-title" id="hub-title">¡Feliz Aniversario, Mi Vida!</h1>
+                            <p class="subtitle" id="hub-subtitle">Cada detalle fue hecho pensando en ti</p>
+                        </header>
+
+                        <div class="gifts-grid" id="gifts-grid">
+                            <!-- Regalo #1 -->
+                            <button type="button" class="gift-card" data-gift="bouquet" id="gift-card-bouquet">
+                                <span class="gift-badge" aria-hidden="true">VISTO</span>
+                                <span class="gift-number">Regalo #1</span>
+                                <div class="gift-svg-wrap" aria-hidden="true">
+                                    <svg class="gift-svg" viewBox="0 0 140 140">
+                                        <ellipse cx="70" cy="124" rx="44" ry="8" fill="var(--theme-accent-soft)" opacity="0.5" />
+                                        <rect x="28" y="64" width="84" height="56" rx="10" fill="var(--theme-gift-1)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                        <rect x="62" y="64" width="16" height="56" fill="var(--theme-accent)" />
+                                        <g class="gift-lid">
+                                            <rect x="22" y="48" width="96" height="20" rx="7" fill="var(--theme-gift-1-lid)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                            <rect x="62" y="48" width="16" height="20" fill="var(--theme-accent)" />
+                                            <path d="M 70 48 C 56 26, 34 32, 42 46 C 46 51, 60 50, 70 48 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="2" />
+                                            <path d="M 70 48 C 84 26, 106 32, 98 46 C 94 51, 80 50, 70 48 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="2" />
+                                            <circle cx="70" cy="48" r="7" fill="var(--theme-accent-strong)" />
+                                        </g>
+                                        <circle cx="114" cy="34" r="3" fill="var(--theme-accent)" opacity="0.7" />
+                                        <circle cx="26" cy="36" r="2.5" fill="var(--theme-accent-strong)" opacity="0.6" />
+                                    </svg>
+                                </div>
+                                <h2 class="gift-title" id="gift-title-bouquet">Flores Eternas</h2>
+                                <p class="gift-hint" id="gift-hint-bouquet">Un ramo lleno de razones para amarte</p>
+                                <span class="gift-action">Abrir regalo</span>
+                            </button>
+
+                            <!-- Regalo #2 -->
+                            <button type="button" class="gift-card" data-gift="memories" id="gift-card-memories">
+                                <span class="gift-badge" aria-hidden="true">VISTO</span>
+                                <span class="gift-number">Regalo #2</span>
+                                <div class="gift-svg-wrap" aria-hidden="true">
+                                    <svg class="gift-svg" viewBox="0 0 140 140">
+                                        <ellipse cx="70" cy="124" rx="44" ry="8" fill="var(--theme-accent-soft)" opacity="0.5" />
+                                        <rect x="28" y="64" width="84" height="56" rx="10" fill="var(--theme-gift-2)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                        <rect x="62" y="64" width="16" height="56" fill="var(--theme-accent-strong)" />
+                                        <circle cx="44" cy="92" r="3.5" fill="var(--theme-accent)" opacity="0.65" />
+                                        <circle cx="96" cy="92" r="3.5" fill="var(--theme-accent)" opacity="0.65" />
+                                        <g class="gift-lid">
+                                            <rect x="22" y="48" width="96" height="20" rx="7" fill="var(--theme-gift-2-lid)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                            <rect x="62" y="48" width="16" height="20" fill="var(--theme-accent-strong)" />
+                                            <path d="M 70 48 C 56 26, 34 32, 42 46 C 46 51, 60 50, 70 48 Z" fill="var(--theme-accent-strong)" stroke="var(--theme-ink)" stroke-width="1.5" />
+                                            <path d="M 70 48 C 84 26, 106 32, 98 46 C 94 51, 80 50, 70 48 Z" fill="var(--theme-accent-strong)" stroke="var(--theme-ink)" stroke-width="1.5" />
+                                            <circle cx="70" cy="48" r="7" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="2" />
+                                        </g>
+                                        <circle cx="116" cy="38" r="2.5" fill="var(--theme-accent-strong)" opacity="0.7" />
+                                        <circle cx="24" cy="30" r="3" fill="var(--theme-accent)" opacity="0.6" />
+                                    </svg>
+                                </div>
+                                <h2 class="gift-title" id="gift-title-memories">Nuestra Canción, Foto y Vales</h2>
+                                <p class="gift-hint" id="gift-hint-memories">Recuerdos, música y vales especiales</p>
+                                <span class="gift-action">Abrir regalo</span>
+                            </button>
+
+                            <!-- Regalo #3 -->
+                            <button type="button" class="gift-card" data-gift="letter" id="gift-card-letter">
+                                <span class="gift-badge" aria-hidden="true">VISTO</span>
+                                <span class="gift-number">Regalo #3</span>
+                                <div class="gift-svg-wrap" aria-hidden="true">
+                                    <svg class="gift-svg" viewBox="0 0 140 140">
+                                        <ellipse cx="70" cy="124" rx="44" ry="8" fill="var(--theme-accent-soft)" opacity="0.5" />
+                                        <rect x="28" y="64" width="84" height="56" rx="10" fill="var(--theme-gift-3)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                        <rect x="62" y="64" width="16" height="56" fill="var(--theme-accent)" />
+                                        <g class="gift-lid">
+                                            <rect x="22" y="48" width="96" height="20" rx="7" fill="var(--theme-gift-3-lid)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                            <rect x="62" y="48" width="16" height="20" fill="var(--theme-accent)" />
+                                            <path d="M 70 48 C 56 26, 34 32, 42 46 C 46 51, 60 50, 70 48 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="2" />
+                                            <path d="M 70 48 C 84 26, 106 32, 98 46 C 94 51, 80 50, 70 48 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="2" />
+                                            <circle cx="70" cy="48" r="7" fill="var(--theme-accent-strong)" />
+                                        </g>
+                                        <circle cx="113" cy="30" r="3" fill="var(--theme-accent)" opacity="0.7" />
+                                        <circle cx="28" cy="38" r="2.5" fill="var(--theme-accent-strong)" opacity="0.6" />
+                                    </svg>
+                                </div>
+                                <h2 class="gift-title" id="gift-title-letter">Carta de Mi Corazón</h2>
+                                <p class="gift-hint" id="gift-hint-letter">Palabras escritas solo para ti</p>
+                                <span class="gift-action">Abrir regalo</span>
+                            </button>
+
+                            <!-- Regalo #4 -->
+                            <button type="button" class="gift-card" data-gift="calendar" id="gift-card-calendar">
+                                <span class="gift-badge" aria-hidden="true">VISTO</span>
+                                <span class="gift-number">Regalo #4</span>
+                                <div class="gift-svg-wrap" aria-hidden="true">
+                                    <svg class="gift-svg" viewBox="0 0 140 140">
+                                        <ellipse cx="70" cy="124" rx="44" ry="8" fill="var(--theme-accent-soft)" opacity="0.5" />
+                                        <rect x="28" y="64" width="84" height="56" rx="10" fill="var(--theme-gift-4)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                        <rect x="62" y="64" width="16" height="56" fill="var(--theme-accent-strong)" />
+                                        <g class="gift-lid">
+                                            <rect x="22" y="48" width="96" height="20" rx="7" fill="var(--theme-gift-4-lid)" stroke="var(--theme-accent-strong)" stroke-width="2.4" />
+                                            <rect x="62" y="48" width="16" height="20" fill="var(--theme-accent-strong)" />
+                                            <path d="M 70 48 C 56 26, 34 32, 42 46 C 46 51, 60 50, 70 48 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="2" />
+                                            <path d="M 70 48 C 84 26, 106 32, 98 46 C 94 51, 80 50, 70 48 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="2" />
+                                            <circle cx="70" cy="48" r="7" fill="var(--theme-accent-strong)" />
+                                        </g>
+                                        <path d="M 110 35 C 110 31.5, 105 30, 103.5 33 C 102 36, 105.5 39.5, 110 43 C 114.5 39.5, 118 36, 116.5 33 C 115 30, 110 31.5, 110 35 Z" fill="var(--theme-accent)" opacity="0.85" />
+                                        <circle cx="28" cy="34" r="2.8" fill="var(--theme-accent)" opacity="0.65" />
+                                    </svg>
+                                </div>
+                                <h2 class="gift-title" id="gift-title-calendar">Sorpresa Secreta</h2>
+                                <p class="gift-hint" id="gift-hint-calendar">Ábrelo hasta el final… guardé algo especial para ti</p>
+                                <span class="gift-action">Abrir regalo</span>
+                            </button>
+                        </div>
+
+                        <footer class="view-actions">
+                            <button type="button" class="btn btn--ghost" id="btn-back-meter">
+                                <span class="btn__icon" aria-hidden="true">←</span>
+                                <span id="btn-back-meter-text">Volver al Medidor (1000%)</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 3: REGALO #1 — TU RAMO DE ANIVERSARIO
+                 ========================================================= -->
+            <section class="view" id="view-bouquet" data-view="bouquet" aria-labelledby="bouquet-title" hidden>
+                <div class="window-card window-card--wide">
+                    <div class="window-chrome" aria-hidden="true">
+                        <div class="window-dots"><span></span><span></span><span></span></div>
+                        <span class="window-filename">ramo-eterno.app</span>
+                        <span class="window-tag">Regalo #1</span>
+                    </div>
+
+                    <div class="window-content window-content--center">
+                        <div class="pill-badge">
+                            <span class="pill-badge__heart" aria-hidden="true">❀</span>
+                            <span>Regalo #1 · Flores Eternas</span>
+                        </div>
+
+                        <header class="view-header">
+                            <h1 class="display-title" id="bouquet-title">Tu Ramo de Aniversario</h1>
+                            <p class="subtitle" id="bouquet-subtitle">
+                                Flores que nunca se marchitan con seis dedicatorias para ti
+                            </p>
+                        </header>
+
+                        <div class="bouquet-layout">
+                            <div class="dedications-col" id="dedications-left"></div>
+
+                            <figure class="bouquet-center">
+                                <div class="bouquet-art">
+                                    <svg
+                                        class="bouquet-svg"
+                                        viewBox="0 0 320 380"
+                                        role="img"
+                                        aria-label="Ilustración romántica de un ramo de flores"
+                                    >
+                                        <defs>
+                                            <linearGradient id="wrapFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="var(--theme-surface)" />
+                                                <stop offset="100%" stop-color="var(--theme-accent-soft)" />
+                                            </linearGradient>
+                                            <linearGradient id="wrapBack" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="var(--theme-bg-alt)" />
+                                                <stop offset="100%" stop-color="var(--theme-accent-soft)" />
+                                            </linearGradient>
+                                            <linearGradient id="roseDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="var(--theme-accent)" />
+                                                <stop offset="100%" stop-color="var(--theme-accent-strong)" />
+                                            </linearGradient>
+                                            <linearGradient id="roseSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="var(--theme-bg-alt)" />
+                                                <stop offset="100%" stop-color="var(--theme-accent)" />
+                                            </linearGradient>
+                                            <linearGradient id="roseCream" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#fffaf7" />
+                                                <stop offset="100%" stop-color="var(--theme-accent-soft)" />
+                                            </linearGradient>
+                                            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#9cc6a9" />
+                                                <stop offset="100%" stop-color="#5d8a6d" />
+                                            </linearGradient>
+                                        </defs>
+
+                                        <ellipse cx="160" cy="362" rx="68" ry="11" fill="var(--theme-accent-soft)" opacity="0.45" />
+                                        <path d="M 160 334 L 56 172 Q 112 126 160 132 Q 208 126 264 172 Z" fill="url(#wrapBack)" stroke="var(--theme-border-strong)" stroke-width="2" />
+
+                                        <g fill="url(#leafGrad)" stroke="#4c765c" stroke-width="1.3">
+                                            <path d="M 140 218 Q 90 165 62 118" fill="none" stroke="#5d8b6e" stroke-width="3" />
+                                            <ellipse cx="82" cy="146" rx="14" ry="8" transform="rotate(-35 82 146)" />
+                                            <ellipse cx="66" cy="122" rx="12" ry="7" transform="rotate(-55 66 122)" />
+                                            <ellipse cx="102" cy="164" rx="13" ry="8" transform="rotate(-18 102 164)" />
+                                            <path d="M 180 218 Q 230 165 258 118" fill="none" stroke="#5d8b6e" stroke-width="3" />
+                                            <ellipse cx="238" cy="146" rx="14" ry="8" transform="rotate(35 238 146)" />
+                                            <ellipse cx="254" cy="122" rx="12" ry="7" transform="rotate(55 254 122)" />
+                                            <ellipse cx="218" cy="164" rx="13" ry="8" transform="rotate(18 218 164)" />
+                                            <path d="M 160 198 Q 145 120 132 62" fill="none" stroke="#5d8b6e" stroke-width="2.5" />
+                                            <ellipse cx="136" cy="78" rx="11" ry="6" transform="rotate(-65 136 78)" />
+                                            <path d="M 160 198 Q 178 120 194 64" fill="none" stroke="#5d8b6e" stroke-width="2.5" />
+                                            <ellipse cx="188" cy="80" rx="11" ry="6" transform="rotate(65 188 80)" />
+                                            <path d="M 90 194 Q 60 176 48 156 Q 74 156 96 178 Z" />
+                                            <path d="M 230 194 Q 260 176 272 156 Q 246 156 224 178 Z" />
+                                        </g>
+
+                                        <g stroke="#5e8c6e" stroke-width="4" stroke-linecap="round">
+                                            <line x1="150" y1="296" x2="145" y2="350" />
+                                            <line x1="160" y1="296" x2="160" y2="356" />
+                                            <line x1="170" y1="296" x2="176" y2="350" />
+                                        </g>
+
+                                        <g fill="#ffffff" stroke="var(--theme-accent-soft)" stroke-width="1">
+                                            <circle cx="98" cy="96" r="5" />
+                                            <circle cx="108" cy="86" r="4" />
+                                            <circle cx="222" cy="96" r="5" />
+                                            <circle cx="212" cy="84" r="4" />
+                                            <circle cx="160" cy="64" r="5.5" />
+                                            <circle cx="78" cy="166" r="4.5" />
+                                            <circle cx="242" cy="166" r="4.5" />
+                                        </g>
+
+                                        <g transform="translate(114 114)">
+                                            <circle cx="-12" cy="-6" r="16" fill="url(#roseCream)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="12" cy="-6" r="16" fill="url(#roseCream)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="0" cy="10" r="16" fill="url(#roseCream)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="0" cy="-12" r="15" fill="#fff6f2" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="0" cy="0" r="13" fill="var(--theme-accent-soft)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <path d="M -5 0 C -5 -6, 6 -6, 6 0 C 6 5, -2 6, -3 2" fill="none" stroke="var(--theme-accent-strong)" stroke-width="1.8" stroke-linecap="round" />
+                                        </g>
+
+                                        <g transform="translate(206 114)">
+                                            <circle cx="-12" cy="-6" r="16" fill="url(#roseCream)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="12" cy="-6" r="16" fill="url(#roseCream)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="0" cy="10" r="16" fill="url(#roseCream)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="0" cy="-12" r="15" fill="#fff6f2" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <circle cx="0" cy="0" r="13" fill="var(--theme-accent-soft)" stroke="var(--theme-accent)" stroke-width="1.4" />
+                                            <path d="M -5 0 C -5 -6, 6 -6, 6 0 C 6 5, -2 6, -3 2" fill="none" stroke="var(--theme-accent-strong)" stroke-width="1.8" stroke-linecap="round" />
+                                        </g>
+
+                                        <g transform="translate(94 166)">
+                                            <circle cx="-13" cy="2" r="17" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="13" cy="2" r="17" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="-11" r="17" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="11" r="16" fill="var(--theme-accent-soft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="0" r="13" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <path d="M -6 1 C -6 -6, 7 -6, 6 1 C 5 6, -3 6, -3 1" fill="none" stroke="#fff7fa" stroke-width="1.8" stroke-linecap="round" />
+                                        </g>
+
+                                        <g transform="translate(226 166)">
+                                            <circle cx="-13" cy="2" r="17" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="13" cy="2" r="17" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="-11" r="17" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="11" r="16" fill="var(--theme-accent-soft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="0" r="13" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <path d="M -6 1 C -6 -6, 7 -6, 6 1 C 5 6, -3 6, -3 1" fill="none" stroke="#fff7fa" stroke-width="1.8" stroke-linecap="round" />
+                                        </g>
+
+                                        <g transform="translate(160 118)">
+                                            <circle cx="-16" cy="2" r="20" fill="url(#roseDeep)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <circle cx="16" cy="2" r="20" fill="url(#roseDeep)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <circle cx="0" cy="-15" r="20" fill="url(#roseDeep)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <circle cx="0" cy="15" r="19" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <circle cx="0" cy="0" r="16" fill="var(--theme-accent-strong)" stroke="var(--theme-ink)" stroke-width="1.2" />
+                                            <path d="M -7 1 C -7 -8, 9 -8, 8 1 C 7 8, -4 8, -4 2 C -4 -2, 3 -2, 2 2" fill="none" stroke="#fff5f8" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+                                        </g>
+
+                                        <g transform="translate(132 174)">
+                                            <circle cx="-13" cy="2" r="16" fill="url(#roseDeep)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="13" cy="2" r="16" fill="url(#roseDeep)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="-10" r="16" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="2" r="13" fill="var(--theme-accent-strong)" />
+                                            <path d="M -5 2 C -5 -5, 6 -5, 5 2 C 4 6, -3 6, -2 2" fill="none" stroke="#fff0f5" stroke-width="1.7" stroke-linecap="round" />
+                                        </g>
+
+                                        <g transform="translate(188 174)">
+                                            <circle cx="-13" cy="2" r="16" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="13" cy="2" r="16" fill="url(#roseSoft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="-10" r="16" fill="var(--theme-accent-soft)" stroke="var(--theme-accent-strong)" stroke-width="1.4" />
+                                            <circle cx="0" cy="2" r="13" fill="var(--theme-accent)" />
+                                            <path d="M -5 2 C -5 -5, 6 -5, 5 2 C 4 6, -3 6, -2 2" fill="none" stroke="#fff5f8" stroke-width="1.6" stroke-linecap="round" />
+                                        </g>
+
+                                        <path d="M 76 196 L 160 328 L 160 218 Z" fill="url(#wrapFront)" stroke="var(--theme-border-strong)" stroke-width="2" />
+                                        <path d="M 244 196 L 160 328 L 160 218 Z" fill="var(--theme-bg-alt)" stroke="var(--theme-border-strong)" stroke-width="2" />
+                                        <path d="M 104 206 L 160 328 L 216 206 Q 160 226 104 206 Z" fill="var(--theme-surface)" stroke="var(--theme-border-strong)" stroke-width="1.8" />
+
+                                        <rect x="132" y="274" width="56" height="14" rx="7" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.8" />
+                                        <path d="M 152 288 Q 134 318 124 334 L 138 330 Q 148 310 158 288 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                        <path d="M 168 288 Q 186 318 196 334 L 182 330 Q 172 310 162 288 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                        <path d="M 160 281 C 142 264, 120 274, 130 289 C 136 297, 152 291, 160 281 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.8" />
+                                        <path d="M 160 281 C 178 264, 200 274, 190 289 C 184 297, 168 291, 160 281 Z" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.8" />
+                                        <circle cx="160" cy="281" r="8" fill="var(--theme-accent-strong)" />
+
+                                        <g fill="var(--theme-accent)" opacity="0.78">
+                                            <path d="M 52 92 L 55 84 L 58 92 L 66 95 L 58 98 L 55 106 L 52 98 L 44 95 Z" />
+                                            <path d="M 264 88 L 266.5 82 L 269 88 L 275 90.5 L 269 93 L 266.5 99 L 264 93 L 258 90.5 Z" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <figcaption class="bouquet-tag" id="bouquet-tag">Para ti, hoy y siempre ♥</figcaption>
+                            </figure>
+
+                            <div class="dedications-col" id="dedications-right"></div>
+                        </div>
+
+                        <footer class="view-actions view-actions--split">
+                            <button type="button" class="btn btn--ghost" data-nav="hub">
+                                <span class="btn__icon" aria-hidden="true">←</span>
+                                <span>Volver a los Regalos</span>
+                            </button>
+                            <button type="button" class="btn btn--primary" data-nav="memories">
+                                <span>Siguiente Regalo</span>
+                                <span class="btn__icon" aria-hidden="true">→</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 4: REGALO #2 — CANCIÓN, FOTO OPCIONAL Y VALES
+                 ========================================================= -->
+            <section class="view" id="view-memories" data-view="memories" aria-labelledby="memories-title" hidden>
+                <div class="window-card window-card--wide">
+                    <div class="window-chrome" aria-hidden="true">
+                        <div class="window-dots"><span></span><span></span><span></span></div>
+                        <span class="window-filename" id="memories-window-name">recuerdos-y-vales.app</span>
+                        <span class="window-tag">Regalo #2</span>
+                    </div>
+
+                    <div class="window-content window-content--center">
+                        <div class="pill-badge">
+                            <span class="pill-badge__heart" aria-hidden="true">♫</span>
+                            <span id="memories-badge">Regalo #2 · Recuerdos y Vales</span>
+                        </div>
+
+                        <header class="view-header">
+                            <h1 class="display-title" id="memories-title">Nuestra Canción, Foto y Vales</h1>
+                            <p class="subtitle" id="memories-subtitle">
+                                Un espacio para tus recuerdos, tu música favorita y vales coleccionables
+                            </p>
+                        </header>
+
+                        <div class="memories-top-grid" id="memories-top-grid">
+                            <!-- Módulo Polaroid opcional (controlado desde CONFIG.memory.showPhoto) -->
+                            <div class="polaroid-stage" id="polaroid-stage">
+                                <div class="polaroid-card">
+                                    <div class="polaroid-tape" aria-hidden="true"></div>
+                                    <div class="polaroid-frame" id="polaroid-frame">
+                                        <img
+                                            id="polaroid-img"
+                                            class="polaroid-img"
+                                            alt="Foto especial de aniversario"
+                                            hidden
+                                        />
+
+                                        <div class="polaroid-fallback" id="polaroid-fallback">
+                                            <svg
+                                                class="polaroid-fallback-svg"
+                                                viewBox="0 0 320 260"
+                                                role="img"
+                                                aria-label="Ilustración romántica de atardecer con corazones"
+                                            >
+                                                <defs>
+                                                    <linearGradient id="skyRomantic" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                        <stop offset="0%" stop-color="var(--theme-bg-alt)" />
+                                                        <stop offset="55%" stop-color="var(--theme-bg)" />
+                                                        <stop offset="100%" stop-color="var(--theme-accent-soft)" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <rect width="320" height="260" fill="url(#skyRomantic)" />
+                                                <circle cx="160" cy="116" r="46" fill="var(--theme-surface)" opacity="0.88" />
+                                                <circle cx="160" cy="116" r="58" fill="#ffffff" opacity="0.24" />
+                                                <ellipse cx="74" cy="154" rx="58" ry="18" fill="var(--theme-surface)" opacity="0.7" />
+                                                <ellipse cx="250" cy="146" rx="64" ry="18" fill="var(--theme-surface)" opacity="0.65" />
+                                                <path d="M 0 218 Q 84 176 176 208 Q 252 184 320 214 L 320 260 L 0 260 Z" fill="var(--theme-accent)" opacity="0.45" />
+                                                <path d="M 0 232 Q 112 198 214 226 Q 274 208 320 232 L 320 260 L 0 260 Z" fill="var(--theme-accent-strong)" opacity="0.48" />
+                                                <path d="M 148 112 C 148 100, 131 94, 125 104 C 119 114, 130 128, 148 140 C 166 128, 177 114, 171 104 C 165 94, 148 100, 148 112 Z" fill="var(--theme-accent)" opacity="0.9" />
+                                                <path d="M 176 122 C 176 113, 163 108, 158 116 C 153 124, 162 135, 176 144 C 190 135, 199 124, 194 116 C 189 108, 176 113, 176 122 Z" fill="var(--theme-accent-strong)" opacity="0.88" />
+                                                <g fill="#ffffff" opacity="0.9">
+                                                    <circle cx="52" cy="48" r="2.5" />
+                                                    <circle cx="96" cy="36" r="2" />
+                                                    <circle cx="240" cy="42" r="2.5" />
+                                                    <circle cx="276" cy="74" r="2" />
+                                                </g>
+                                            </svg>
+                                            <div class="polaroid-fallback-caption">
+                                                <strong id="polaroid-fallback-title">Tu foto favorita aquí</strong>
+                                                <span id="polaroid-fallback-subtitle">Sube una foto especial cuando quieras</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="polaroid-caption-wrap">
+                                        <label class="sr-only" for="polaroid-caption">Pie de foto editable</label>
+                                        <input
+                                            type="text"
+                                            id="polaroid-caption"
+                                            class="polaroid-caption-input"
+                                            value="Construyendo juntos nuestra historia de amor..."
+                                            maxlength="120"
+                                            aria-label="Editar pie de foto"
+                                        />
+                                        <span class="polaroid-edit-hint" aria-hidden="true">✎ Toca el texto para editarlo</span>
+                                    </div>
+                                </div>
+
+                                <div class="polaroid-controls" id="polaroid-controls">
+                                    <label class="btn btn--soft btn--sm" for="photo-input">
+                                        <span aria-hidden="true">📷</span>
+                                        <span id="photo-upload-label">Cambiar foto</span>
+                                    </label>
+                                    <input type="file" id="photo-input" accept="image/*" hidden />
+                                    <button type="button" class="btn btn--text btn--sm" id="btn-reset-photo" hidden>
+                                        Restaurar ilustración
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Reproductor de música -->
+                            <div class="music-panel" id="music-panel">
+                                <div class="music-card" id="music-card">
+                                    <div class="music-distance-strip" id="music-distance-strip">
+                                        <span>♥ Nuestra historia</span>
+                                        <span>♫ Música para recordar</span>
+                                    </div>
+
+                                    <div class="music-card__top">
+                                        <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+                                            <svg viewBox="0 0 80 80">
+                                                <circle cx="40" cy="40" r="38" fill="var(--theme-ink)" />
+                                                <circle cx="40" cy="40" r="31" fill="none" stroke="var(--theme-accent-strong)" stroke-width="1.4" opacity="0.7" />
+                                                <circle cx="40" cy="40" r="24" fill="none" stroke="var(--theme-accent)" stroke-width="1.2" opacity="0.55" />
+                                                <circle cx="40" cy="40" r="16" fill="var(--theme-accent-soft)" />
+                                                <path d="M 40 36 C 40 33, 35 31.5, 33.5 34.5 C 32 37.5, 35.5 41.5, 40 45 C 44.5 41.5, 48 37.5, 46.5 34.5 C 45 31.5, 40 33, 40 36 Z" fill="var(--theme-accent-strong)" />
+                                            </svg>
+                                        </div>
+
+                                        <div class="music-meta">
+                                            <span class="music-eyebrow" id="music-eyebrow">NUESTRA PLAYLIST ♥</span>
+                                            <h2 class="music-title" id="music-title">Nuestra Canción Especial</h2>
+                                            <p class="music-artist" id="music-artist">Carga tu archivo .mp3 o usa la cajita musical</p>
+                                        </div>
+
+                                        <div class="soundwave" aria-hidden="true">
+                                            <span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                    </div>
+
+                                    <p class="music-note" id="music-note">
+                                        Agrega tus canciones favoritas en la carpeta MUSIC/ o sube un audio local directamente desde el botón de abajo.
+                                    </p>
+
+                                    <div class="player-controls">
+                                        <div class="player-transport">
+                                            <button type="button" class="track-nav-btn" id="btn-prev-track" aria-label="Canción anterior">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6l-8.5 6z" fill="currentColor" />
+                                                </svg>
+                                            </button>
+
+                                            <button type="button" class="play-btn" id="btn-play-pause" aria-label="Reproducir o pausar canción">
+                                                <svg class="icon-play" id="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor" />
+                                                </svg>
+                                                <svg class="icon-pause" id="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                                                    <rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+                                                    <rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+                                                </svg>
+                                            </button>
+
+                                            <button type="button" class="track-nav-btn" id="btn-next-track" aria-label="Siguiente canción">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M16 6h2v12h-2zm-10 0l8.5 6L6 18V6z" fill="currentColor" />
+                                                </svg>
+                                            </button>
+                                        </div>
+
+                                        <div class="progress-area">
+                                            <label class="sr-only" for="audio-progress">Progreso de la canción</label>
+                                            <input type="range" id="audio-progress" class="audio-progress" min="0" max="100" step="0.1" value="0" />
+                                            <div class="time-row">
+                                                <span id="audio-current">0:00</span>
+                                                <span id="audio-duration">0:00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p class="music-status" id="music-status">Lista para reproducir ♥</p>
+
+                                    <div class="playlist-box" id="playlist-box" hidden>
+                                        <div class="playlist-header">
+                                            <span class="playlist-heading" id="playlist-heading">NUESTRA PLAYLIST ♥</span>
+                                            <span class="playlist-count" id="playlist-count">0 / 0</span>
+                                        </div>
+                                        <ul class="playlist-list" id="playlist-list" role="list"></ul>
+                                    </div>
+
+                                    <div class="music-upload-row" id="music-upload-row">
+                                        <label class="btn btn--soft btn--sm" for="audio-input">
+                                            <span aria-hidden="true">♪</span>
+                                            <span id="audio-upload-label">Elegir canción o audio (.mp3/.ogg/.wav)</span>
+                                        </label>
+                                        <input type="file" id="audio-input" accept="audio/mpeg,audio/ogg,audio/wav,audio/*" hidden />
+                                        <button type="button" class="btn btn--text btn--sm" id="btn-reset-audio" hidden>
+                                            Restaurar melodía inicial
+                                        </button>
+                                    </div>
+
+                                    <audio id="audio-element" preload="metadata"></audio>
+                                </div>
+                            </div>
+                        </div>
+
+                        <section class="vouchers-section" id="vouchers-section" aria-labelledby="vouchers-title">
+                            <div class="vouchers-header">
+                                <h2 class="section-title" id="vouchers-title">Vales Románticos Coleccionables</h2>
+                                <p class="section-subtitle" id="vouchers-subtitle">
+                                    Toca cualquier vale para marcarlo como canjeado cuando quieras usarlo
+                                </p>
+                            </div>
+                            <div class="vouchers-grid" id="vouchers-grid"></div>
+                        </section>
+
+                        <footer class="view-actions view-actions--split">
+                            <button type="button" class="btn btn--ghost" data-nav="hub">
+                                <span class="btn__icon" aria-hidden="true">←</span>
+                                <span>Volver a los Regalos</span>
+                            </button>
+                            <button type="button" class="btn btn--primary" data-nav="letter">
+                                <span>Siguiente Regalo</span>
+                                <span class="btn__icon" aria-hidden="true">→</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 5: REGALO #3 — UNA CARTA DESDE MI CORAZÓN
+                 ========================================================= -->
+            <section class="view" id="view-letter" data-view="letter" aria-labelledby="letter-title" hidden>
+                <div class="window-card window-card--letter">
+                    <div class="window-chrome" aria-hidden="true">
+                        <div class="window-dots"><span></span><span></span><span></span></div>
+                        <span class="window-filename">carta-de-mi-corazon.app</span>
+                        <span class="window-tag">Regalo #3</span>
+                    </div>
+
+                    <div class="window-content window-content--center">
+                        <div class="pill-badge">
+                            <span class="pill-badge__heart" aria-hidden="true">✉</span>
+                            <span>Regalo #3 · Para Leer Despacio</span>
+                        </div>
+
+                        <article class="letter-paper">
+                            <svg class="letter-corner letter-corner--tl" viewBox="0 0 64 64" aria-hidden="true">
+                                <path d="M 8 56 L 8 16 Q 8 8 16 8 L 56 8" fill="none" stroke="var(--theme-border-strong)" stroke-width="2" />
+                                <circle cx="16" cy="16" r="3" fill="var(--theme-accent)" />
+                            </svg>
+                            <svg class="letter-corner letter-corner--tr" viewBox="0 0 64 64" aria-hidden="true">
+                                <path d="M 56 56 L 56 16 Q 56 8 48 8 L 8 8" fill="none" stroke="var(--theme-border-strong)" stroke-width="2" />
+                                <circle cx="48" cy="16" r="3" fill="var(--theme-accent)" />
+                            </svg>
+                            <svg class="letter-corner letter-corner--bl" viewBox="0 0 64 64" aria-hidden="true">
+                                <path d="M 8 8 L 8 48 Q 8 56 16 56 L 56 56" fill="none" stroke="var(--theme-border-strong)" stroke-width="2" />
+                                <circle cx="16" cy="48" r="3" fill="var(--theme-accent)" />
+                            </svg>
+                            <svg class="letter-corner letter-corner--br" viewBox="0 0 64 64" aria-hidden="true">
+                                <path d="M 56 8 L 56 48 Q 56 56 48 56 L 8 56" fill="none" stroke="var(--theme-border-strong)" stroke-width="2" />
+                                <circle cx="48" cy="48" r="3" fill="var(--theme-accent)" />
+                            </svg>
+
+                            <div class="wax-seal" aria-hidden="true">
+                                <svg viewBox="0 0 64 64">
+                                    <path d="M 32 4 C 40 3, 47 8, 53 14 C 59 20, 61 29, 59 38 C 57 47, 50 55, 40 58 C 31 61, 20 59, 13 52 C 6 45, 3 34, 6 24 C 9 14, 21 5, 32 4 Z" fill="var(--theme-accent-strong)" />
+                                    <circle cx="32" cy="32" r="20" fill="none" stroke="var(--theme-accent-soft)" stroke-width="1.5" opacity="0.7" />
+                                    <path d="M 32 28 C 32 23.5, 25 21.5, 23 26 C 21 30.5, 26 36, 32 41 C 38 36, 43 30.5, 41 26 C 39 21.5, 32 23.5, 32 28 Z" fill="var(--theme-surface)" />
+                                </svg>
+                            </div>
+
+                            <header class="letter-header">
+                                <p class="letter-date" id="letter-date">En nuestro aniversario</p>
+                                <h1 class="display-title letter-title" id="letter-title">Una Carta Desde Mi Corazón</h1>
+                                <div class="letter-divider" aria-hidden="true">
+                                    <span></span>
+                                    <i>♥</i>
+                                    <span></span>
+                                </div>
+                            </header>
+
+                            <div class="letter-body">
+                                <p class="letter-salutation" id="letter-salutation">Mi amor:</p>
+                                <div class="letter-paragraphs" id="letter-paragraphs"></div>
+                            </div>
+
+                            <footer class="letter-footer">
+                                <p class="letter-closing" id="letter-closing">Con todo mi cariño, hoy y siempre,</p>
+                                <p class="letter-signature" id="letter-signature">Tu Nombre ♥</p>
+                            </footer>
+                        </article>
+
+                        <footer class="view-actions view-actions--split">
+                            <button type="button" class="btn btn--ghost" data-nav="hub">
+                                <span class="btn__icon" aria-hidden="true">←</span>
+                                <span>Volver a los Regalos</span>
+                            </button>
+                            <button type="button" class="btn btn--primary" data-nav="calendar">
+                                <span>Siguiente Regalo</span>
+                                <span class="btn__icon" aria-hidden="true">→</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 6: REGALO #4 — SORPRESA SECRETA INTERACTIVA (3 PASOS)
+                 ========================================================= -->
+            <section class="view" id="view-calendar" data-view="calendar" aria-labelledby="surprise-step-heading" hidden>
+                <div class="window-card window-card--wide">
+                    <div class="window-chrome" aria-hidden="true">
+                        <div class="window-dots"><span></span><span></span><span></span></div>
+                        <span class="window-filename" id="calendar-window-name">sorpresa-secreta.app</span>
+                        <span class="window-tag">Regalo #4</span>
+                    </div>
+
+                    <div class="window-content window-content--center">
+                        <div class="pill-badge">
+                            <span class="pill-badge__heart" aria-hidden="true">✨</span>
+                            <span id="calendar-badge">Regalo #4 · Sorpresa Secreta</span>
+                        </div>
+
+                        <div class="surprise-stepper" role="tablist" aria-label="Pasos de la sorpresa">
+                            <button type="button" class="step-pill is-active" data-surprise-step="1" role="tab" aria-selected="true">
+                                <span>1</span>
+                                <em>❀ Flores</em>
+                            </button>
+                            <span class="step-line" aria-hidden="true"></span>
+                            <button type="button" class="step-pill" data-surprise-step="2" role="tab" aria-selected="false">
+                                <span>2</span>
+                                <em>♥ Mensaje</em>
+                            </button>
+                            <span class="step-line" aria-hidden="true"></span>
+                            <button type="button" class="step-pill" data-surprise-step="3" role="tab" aria-selected="false">
+                                <span>3</span>
+                                <em>✨ Secreto</em>
+                            </button>
+                        </div>
+
+                        <!-- Paso 1: Flores interactivas -->
+                        <div class="surprise-stage is-active" id="surprise-step-1" data-step="1">
+                            <header class="view-header">
+                                <h1 class="display-title" id="surprise-step-heading">Primero, unas flores solo para ti…</h1>
+                                <p class="subtitle" id="surprise-flowers-subtitle">
+                                    Toca cada flor para descubrir lo que guarda, y luego continúa ♥
+                                </p>
+                            </header>
+
+                            <div class="flowers-stage" id="flowers-stage">
+                                <button type="button" class="bloom-flower" data-flower-idx="0">
+                                    <svg class="bloom-flower__svg" viewBox="0 0 120 140" aria-hidden="true">
+                                        <path d="M 60 72 Q 56 106 60 134" fill="none" stroke="#5d8a6d" stroke-width="4" stroke-linecap="round" />
+                                        <ellipse cx="46" cy="108" rx="12" ry="6" fill="#83b393" transform="rotate(-28 46 108)" />
+                                        <ellipse cx="74" cy="102" rx="12" ry="6" fill="#6f9e7f" transform="rotate(28 74 102)" />
+                                        <g class="bloom-petals">
+                                            <circle cx="60" cy="36" r="17" fill="var(--theme-accent-soft)" stroke="var(--theme-accent)" stroke-width="1.6" />
+                                            <circle cx="42" cy="50" r="17" fill="var(--theme-accent-soft)" stroke="var(--theme-accent)" stroke-width="1.6" />
+                                            <circle cx="78" cy="50" r="17" fill="var(--theme-accent-soft)" stroke="var(--theme-accent)" stroke-width="1.6" />
+                                            <circle cx="48" cy="68" r="16" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.5" />
+                                            <circle cx="72" cy="68" r="16" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.5" />
+                                            <circle cx="60" cy="54" r="13" fill="var(--theme-accent-strong)" />
+                                            <circle cx="60" cy="54" r="5" fill="var(--theme-surface)" />
+                                        </g>
+                                    </svg>
+                                    <span class="bloom-flower__msg" id="flower-msg-0">Tócame ❀</span>
+                                </button>
+
+                                <button type="button" class="bloom-flower bloom-flower--center" data-flower-idx="1">
+                                    <svg class="bloom-flower__svg" viewBox="0 0 120 140" aria-hidden="true">
+                                        <path d="M 60 72 Q 62 106 60 134" fill="none" stroke="#5d8a6d" stroke-width="4.5" stroke-linecap="round" />
+                                        <ellipse cx="44" cy="106" rx="13" ry="6.5" fill="#83b393" transform="rotate(-32 44 106)" />
+                                        <ellipse cx="76" cy="100" rx="13" ry="6.5" fill="#6f9e7f" transform="rotate(32 76 100)" />
+                                        <g class="bloom-petals">
+                                            <circle cx="60" cy="32" r="19" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <circle cx="40" cy="48" r="19" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <circle cx="80" cy="48" r="19" fill="var(--theme-accent)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <circle cx="47" cy="68" r="18" fill="var(--theme-accent-strong)" />
+                                            <circle cx="73" cy="68" r="18" fill="var(--theme-accent-strong)" />
+                                            <circle cx="60" cy="52" r="14" fill="var(--theme-accent-soft)" stroke="var(--theme-accent-strong)" stroke-width="1.6" />
+                                            <path d="M 60 50 C 60 46.5, 54.5 45, 53 48 C 51.5 51, 55.5 55, 60 58.5 C 64.5 55, 68.5 51, 67 48 C 65.5 45, 60 46.5, 60 50 Z" fill="var(--theme-accent-strong)" />
+                                        </g>
+                                    </svg>
+                                    <span class="bloom-flower__msg" id="flower-msg-1">Tócame ♥</span>
+                                </button>
+
+                                <button type="button" class="bloom-flower" data-flower-idx="2">
+                                    <svg class="bloom-flower__svg" viewBox="0 0 120 140" aria-hidden="true">
+                                        <path d="M 60 72 Q 64 106 60 134" fill="none" stroke="#5d8a6d" stroke-width="4" stroke-linecap="round" />
+                                        <ellipse cx="46" cy="102" rx="12" ry="6" fill="#6f9e7f" transform="rotate(-28 46 102)" />
+                                        <ellipse cx="74" cy="108" rx="12" ry="6" fill="#83b393" transform="rotate(28 74 108)" />
+                                        <g class="bloom-petals">
+                                            <circle cx="60" cy="36" r="17" fill="#fff7f3" stroke="var(--theme-accent)" stroke-width="1.6" />
+                                            <circle cx="42" cy="50" r="17" fill="#fff7f3" stroke="var(--theme-accent)" stroke-width="1.6" />
+                                            <circle cx="78" cy="50" r="17" fill="#fff7f3" stroke="var(--theme-accent)" stroke-width="1.6" />
+                                            <circle cx="48" cy="68" r="16" fill="var(--theme-accent-soft)" stroke="var(--theme-accent)" stroke-width="1.5" />
+                                            <circle cx="72" cy="68" r="16" fill="var(--theme-accent-soft)" stroke="var(--theme-accent)" stroke-width="1.5" />
+                                            <circle cx="60" cy="54" r="13" fill="var(--theme-accent)" />
+                                            <circle cx="60" cy="54" r="5" fill="#ffffff" />
+                                        </g>
+                                    </svg>
+                                    <span class="bloom-flower__msg" id="flower-msg-2">Tócame ✨</span>
+                                </button>
+                            </div>
+
+                            <div class="surprise-stage-cta">
+                                <button type="button" class="btn btn--primary" id="btn-to-step-2">
+                                    <span>Seguir descubriendo</span>
+                                    <span class="btn__icon" aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2: TE AMO en grande -->
+                        <div class="surprise-stage" id="surprise-step-2" data-step="2" hidden>
+                            <div class="big-love-box">
+                                <span class="big-love-kicker" id="big-love-kicker">
+                                    Solo quería recordarte algo muy importante…
+                                </span>
+                                <button type="button" class="big-love-btn" id="btn-big-love" aria-label="Toca para lanzar corazones">
+                                    <span class="big-love-text" id="big-love-text">TE AMO</span>
+                                    <span class="big-love-echo" id="big-love-echo">Tócame ♥</span>
+                                </button>
+                                <p class="big-love-sub" id="big-love-sub">
+                                    Gracias por cada momento compartido y por hacer de cada día algo especial.
+                                </p>
+                            </div>
+
+                            <div class="surprise-stage-cta">
+                                <button type="button" class="btn btn--primary" id="btn-to-step-3">
+                                    <span>Tengo una última pregunta para ti</span>
+                                    <span class="btn__icon" aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3: Calendario -->
+                        <div class="surprise-stage" id="surprise-step-3" data-step="3" hidden>
+                            <header class="view-header">
+                                <h2 class="display-title surprise-question-title" id="calendar-title">
+                                    ¿Qué día guardamos para nuestra próxima fecha especial?
+                                </h2>
+                                <p class="subtitle" id="calendar-subtitle">
+                                    Marca un día en el calendario para celebrar juntos ♥
+                                </p>
+                            </header>
+
+                            <div class="calendar-layout">
+                                <div class="calendar-card">
+                                    <div class="calendar-nav">
+                                        <button type="button" class="cal-nav-btn" id="btn-cal-prev" aria-label="Mes anterior">←</button>
+                                        <div class="calendar-month-wrap">
+                                            <h3 class="calendar-month-label" id="calendar-month-label">Diciembre 2026</h3>
+                                            <button type="button" class="cal-today-btn" id="btn-cal-today">Hoy</button>
+                                        </div>
+                                        <button type="button" class="cal-nav-btn" id="btn-cal-next" aria-label="Mes siguiente">→</button>
+                                    </div>
+
+                                    <div class="calendar-weekdays" aria-hidden="true">
+                                        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                                    </div>
+
+                                    <div class="calendar-days" id="calendar-days" role="grid" aria-label="Días del mes"></div>
+
+                                    <p class="calendar-legend">
+                                        <span><i class="legend-dot legend-dot--today"></i> Hoy</span>
+                                        <span><i class="legend-dot legend-dot--meet"></i> Nuestra fecha especial ♥</span>
+                                    </p>
+                                </div>
+
+                                <aside class="meet-summary-card" id="meet-summary-card">
+                                    <div class="meet-summary-icon" aria-hidden="true">♥</div>
+                                    <span class="meet-summary-badge" id="meet-summary-badge">NUESTRA FECHA</span>
+                                    <h3 class="meet-summary-date" id="meet-summary-date">Elige un día en el calendario</h3>
+                                    <p class="meet-summary-countdown" id="meet-summary-countdown">
+                                        Toca cualquier fecha para marcarla como nuestro día especial.
+                                    </p>
+
+                                    <div class="meet-note-box">
+                                        <label class="meet-note-label" for="meet-note-input">
+                                            ¿Qué plan te gustaría hacer ese día?
+                                        </label>
+                                        <textarea
+                                            id="meet-note-input"
+                                            class="meet-note-input"
+                                            rows="3"
+                                            maxlength="220"
+                                            placeholder="Ej. Nuestra cena favorita, paseo y muchos abrazos..."
+                                        ></textarea>
+                                    </div>
+
+                                    <div class="meet-actions">
+                                        <button type="button" class="btn btn--primary btn--sm" id="btn-copy-meet" disabled>
+                                            <span>Copiar fecha para compartir</span>
+                                            <span aria-hidden="true">💌</span>
+                                        </button>
+                                        <button type="button" class="btn btn--text btn--sm" id="btn-clear-meet" hidden>
+                                            Quitar fecha marcada
+                                        </button>
+                                    </div>
+                                </aside>
+                            </div>
+
+                            <div class="surprise-replay-wrap">
+                                <button type="button" class="btn btn--text btn--sm" id="btn-replay-surprise">
+                                    ↺ Volver a ver desde las flores
+                                </button>
+                            </div>
+                        </div>
+
+                        <footer class="view-actions view-actions--split">
+                            <button type="button" class="btn btn--ghost" data-nav="hub">
+                                <span class="btn__icon" aria-hidden="true">←</span>
+                                <span>Volver a los Regalos</span>
+                            </button>
+                            <button type="button" class="btn btn--primary" id="btn-back-start">
+                                <span>Volver al Inicio</span>
+                                <span class="btn__icon" aria-hidden="true">♥</span>
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VENTANA INFERIOR OPCIONAL TIPO Style.css
+                 ========================================================= -->
+            <aside class="code-window" id="code-window" aria-label="Ventana decorativa Style.css">
+                <div class="window-chrome window-chrome--code">
+                    <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="window-filename">Style.css — Tema en Vivo</span>
+                    <span class="window-tag" id="code-theme-name">Rosa Clásica</span>
+                </div>
+                <pre class="code-window__body"><code id="code-window-content"></code></pre>
+            </aside>
+        </main>
+
+        <script src="app.js"></script>
+    </body>
+</html>
